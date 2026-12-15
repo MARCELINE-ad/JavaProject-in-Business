@@ -1,0 +1,10 @@
+Expected exit code 1; catalog has 3 valid rows, operation file has 4 invalid rows.
+PASS data/1 line=2 NB-01 expected=load success actual=OK:qty=12
+PASS data/2 line=3 MN-01 expected=load success actual=OK:qty=7
+PASS data/3 line=4 KB-01 expected=load success actual=OK:qty=20
+Catalog: items=3 movements=0
+FAIL operation/1 line=2: unknown action: BOGUS
+FAIL operation/2 line=3: For input string: "bad"
+FAIL operation/3 line=4: invalid expected
+FAIL operation/4 line=5: COUNT requires empty code, quantity=0 and OK:movements=N
+TOTAL PASS=3 FAIL=4

@@ -1,0 +1,5 @@
+action;code;quantity;expected
+BOGUS;NB-01;1;ERROR:IAE
+RECEIVE;NB-01;bad;ERROR:IAE
+ISSUE;NB-01;1;invalid
+COUNT;NB-01;0;OK:movements=0

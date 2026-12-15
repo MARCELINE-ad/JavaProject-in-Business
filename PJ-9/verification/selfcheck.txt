@@ -1,0 +1,83 @@
+PASS unit/1 constructor valid quantity=12
+PASS unit/2 constructor negative quantity
+PASS unit/3 increase by 5
+PASS unit/4 increase zero rejected
+PASS unit/5 decrease by 5
+PASS unit/6 decrease beyond stock
+PASS unit/7 addItem valid
+PASS unit/8 addItem duplicate code
+PASS unit/9 addItem null
+PASS unit/10 receive +5 and journal
+PASS unit/11 receive missing code
+PASS unit/12 issue 3 and journal
+PASS unit/13 issue beyond stock
+PASS unit/14 issue missing code
+PASS unit/15 findByCategory two computers
+PASS unit/16 findByCategory absent NETWORK
+PASS unit/17 find result list is independent
+PASS unit/18 totalsByCategory three categories
+PASS unit/19 variant A receive zero rejected
+PASS unit/20 variant A issue zero rejected
+PASS unit/21 variant B empty history count=0
+PASS unit/22 variant B receive and issue count=2
+PASS unit/23 constructor null code
+PASS unit/24 constructor blank code
+PASS unit/25 constructor null name
+PASS unit/26 constructor blank name
+PASS unit/27 constructor null category
+PASS unit/28 constructor zero quantity
+PASS unit/29 increase negative
+PASS unit/30 decrease zero
+PASS unit/31 decrease negative
+PASS unit/32 decrease exact stock -> zero
+PASS unit/33 receive negative
+PASS unit/34 issue negative
+PASS unit/35 receive integer overflow
+PASS unit/36 increase integer overflow
+PASS unit/37 duplicate preserves original item
+PASS unit/38 empty totals
+PASS unit/39 represented category with zero quantity
+PASS unit/40 totals map is independent
+PASS unit/41 equals uses only code
+PASS unit/42 equals rejects other code/null/type
+PASS unit/43 HashSet deduplicates by code
+PASS unit/44 hashCode stable after quantity change
+PASS unit/45 variant B counts argument warehouse
+PASS unit/46 variant B null warehouse rejected
+PASS unit/47 find null category rejected
+PASS unit/48 receive null code rejected
+PASS unit/49 all StockItem getters
+PASS unit/50 record StockMovement equality and accessors
+PASS unit/51 enum categories and invalid value
+PASS unit/52 failed operations do not enter journal
+PASS unit/53 category total overflow
+PASS unit/54 variant A zero rejected before code lookup
+PASS unit/55 zero-stock item remains registered
+PASS unit/56 issue maximum integer quantity
+PASS data/1 line=3 NB-01 expected=OK:qty=12 actual=OK:qty=12
+PASS data/2 line=4 MN-01 expected=OK:qty=7 actual=OK:qty=7
+PASS data/3 line=5 KB-01 expected=OK:qty=20 actual=OK:qty=20
+PASS data/4 line=6 SW-01 expected=OK:qty=5 actual=OK:qty=5
+PASS data/5 line=7 NB-01 expected=SKIP:code already exists actual=SKIP:code already exists: NB-01
+PASS data/6 line=8 XX-01 expected=SKIP:quantity < 0 actual=SKIP:quantity must be >= 0 (quantity < 0)
+PASS data/7 line=9 YY-01 expected=SKIP:category not found actual=SKIP:category not found: UNKNOWN
+PASS data/8 line=10 ZP-01 expected=OK:qty=0 actual=OK:qty=0
+PASS data/9 line=12 V-R0 expected=OK:qty=0 actual=OK:qty=0
+PASS data/10 line=13 V-I0 expected=OK:qty=4 actual=OK:qty=4
+PASS data/11 line=14 V-R1 expected=OK:qty=0 actual=OK:qty=0
+PASS data/12 line=15 V-I1 expected=OK:qty=1 actual=OK:qty=1
+PASS data/13 line=16 V-H expected=OK:qty=6 actual=OK:qty=6
+Catalog: items=10 movements=0
+PASS operation/1 line=3 RECEIVE V-R0 expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/2 line=4 ISSUE V-I0 expected=ERROR:IllegalArgumentException actual=ERROR:IAE
+PASS operation/3 line=6 COUNT  expected=OK:movements=0 actual=OK:movements=0
+PASS operation/4 line=7 RECEIVE V-R1 expected=OK:qty=3,movements=1 actual=OK:qty=3,movements=1
+PASS operation/5 line=8 ISSUE V-I1 expected=OK:qty=0,movements=2 actual=OK:qty=0,movements=2
+PASS operation/6 line=9 COUNT  expected=OK:movements=2 actual=OK:movements=2
+PASS operation/7 line=11 ISSUE V-H expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/8 line=12 RECEIVE MISSING expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/9 line=13 ISSUE MISSING expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/10 line=14 RECEIVE V-R1 expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/11 line=15 ISSUE V-H expected=ERROR:IAE actual=ERROR:IAE
+PASS operation/12 line=16 COUNT  expected=OK:movements=2 actual=OK:movements=2
+TOTAL PASS=81 FAIL=0

@@ -1,0 +1,40 @@
+digraph Classes {
+ graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.45, dpi=180, size="9,9!"];
+ node [shape=plain, fontname="Times New Roman", fontsize=13];
+ edge [fontname="Times New Roman", fontsize=12, color="#334E68"];
+ w [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE"><B>Warehouse</B></TD></TR>
+ <TR><TD ALIGN="LEFT">- items: Map&lt;String,StockItem&gt; {final}<BR ALIGN="LEFT"/>- movements: List&lt;StockMovement&gt; {final}</TD></TR>
+ <TR><TD ALIGN="LEFT" BORDER="1">+ addItem(item: StockItem): void<BR ALIGN="LEFT"/>+ receive(code: String, q: int): void<BR ALIGN="LEFT"/>+ issue(code: String, q: int): void<BR ALIGN="LEFT"/>+ findByCategory(c): List&lt;StockItem&gt;<BR ALIGN="LEFT"/>+ totalsByCategory(): Map&lt;Category,Integer&gt;<BR ALIGN="LEFT"/>+ itemsCount(): int<BR ALIGN="LEFT"/>+ movementsCount(): int<BR ALIGN="LEFT"/>+ addMovementsCount(wh: Warehouse): int<BR ALIGN="LEFT"/>- requirePositiveOperation(q: int): void<BR ALIGN="LEFT"/>- findItem(code: String): StockItem</TD></TR>
+ </TABLE>>];
+ i [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE"><B>StockItem</B></TD></TR>
+ <TR><TD ALIGN="LEFT">- code, name: String {final}<BR ALIGN="LEFT"/>- category: Category {final}<BR ALIGN="LEFT"/>- quantity: int</TD></TR>
+ <TR><TD ALIGN="LEFT" BORDER="1">+ StockItem(code, name, category, quantity)<BR ALIGN="LEFT"/>+ increase(q: int): void<BR ALIGN="LEFT"/>+ decrease(q: int): void<BR ALIGN="LEFT"/>+ equals(other: Object): boolean<BR ALIGN="LEFT"/>+ hashCode(): int<BR ALIGN="LEFT"/>+ getCode(), getName(): String<BR ALIGN="LEFT"/>+ getCategory(): Category<BR ALIGN="LEFT"/>+ getQuantity(): int<BR ALIGN="LEFT"/>- requirePositive(q: int): void</TD></TR>
+ </TABLE>>];
+ m [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE">&lt;&lt;record&gt;&gt;<BR/><B>StockMovement</B></TD></TR>
+ <TR><TD ALIGN="LEFT">itemCode: String<BR ALIGN="LEFT"/>type: MovementType<BR ALIGN="LEFT"/>quantity: int<BR ALIGN="LEFT"/>{компоненты неизменяемы}</TD></TR>
+ </TABLE>>];
+ c [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE">&lt;&lt;enumeration&gt;&gt;<BR/><B>Category</B></TD></TR>
+ <TR><TD ALIGN="LEFT">COMPUTER<BR ALIGN="LEFT"/>DISPLAY<BR ALIGN="LEFT"/>PERIPHERAL<BR ALIGN="LEFT"/>NETWORK</TD></TR>
+ </TABLE>>];
+ mt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE">&lt;&lt;enumeration&gt;&gt;<BR/><B>MovementType</B></TD></TR>
+ <TR><TD ALIGN="LEFT">RECEIVE<BR ALIGN="LEFT"/>ISSUE</TD></TR>
+ </TABLE>>];
+ sc [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68">
+ <TR><TD BGCOLOR="#DBEAFE"><B>SelfCheck</B></TD></TR>
+ <TR><TD ALIGN="LEFT">+ main(args: String[]): void {static}<BR ALIGN="LEFT"/>- unitChecks(): void<BR ALIGN="LEFT"/>- catalogChecks(path): Warehouse<BR ALIGN="LEFT"/>- operationChecks(path, wh): void<BR ALIGN="LEFT"/>- interactive(): void</TD></TR>
+ </TABLE>>];
+ {rank=same; w; i;}
+ {rank=same; m; c;}
+ {rank=same; mt; sc;}
+ w -> i [label="каталог 0..*", dir=both, arrowtail=odiamond, arrowhead=none];
+ w -> m [label="история 0..*", dir=both, arrowtail=diamond, arrowhead=none];
+ i -> c [label="категория", style=dashed, arrowhead=open];
+ m -> mt [label="тип", style=dashed, arrowhead=open];
+ sc -> w [label="проверяет", style=dashed, arrowhead=open, constraint=false];
+ sc -> i [style=dashed, arrowhead=open, constraint=false];
+}

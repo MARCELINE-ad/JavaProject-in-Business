@@ -1,0 +1,14 @@
+Original ZIP SHA-256: 6546f2a8c9b6d12af6ef6198bdd5e526e16509c399c3845fea1a3e5f73deba57
+Supplied starter_project was copied, then modified in the original ru.edu.pr06 package.
+All seven TODO signatures preserved. Category, MovementType and StockMovement unchanged byte-for-byte.
+Original supplied files:
+546f2d9db71a63f50fb928cf2b6ea415358c3df3d29f7751cddeec4419e848a7  data/sample.csv
+6a7ddca9945b3d14b3e35a178ce8c830790f9c031c6f7ce4f01c85e7fb3ab260  README.md
+c0d5367e3782e3e4c6e150c0aa6bf62696a6462a94888c3e7a291f0601aa92f2  run_selfcheck.bat
+c27042d80650c3a2e0f6b59b7f412f4ca38f49c664393a1a3aeb85552aa97e4a  run_selfcheck.sh
+a5fefc7537cd6eb046475b188c8bef0584a284ce8514a0e545b483ec3decb798  src/ru/edu/pr06/Category.java
+2888221c48aba8e5c6829c2aab5712365156507920849652fe8e8fb9687f3924  src/ru/edu/pr06/MovementType.java
+c3bda7c3d4e1b5e4e6114f2da8af1598b76293905f4ef0b87dc3162f5c85d545  src/ru/edu/pr06/SelfCheck.java
+6854dc237dd5629152fb432edf1002393a99b27dd0e3240bd0a4ddd7def44672  src/ru/edu/pr06/StockItem.java
+08b902e2f4c01ca4bcf42bfb7ea57588689b01d9270742b4f58bf1023301b43e  src/ru/edu/pr06/StockMovement.java
+6da66708f052ca431a913143d89bdbeeb5c6b8d89004c7026e280caa04a29823  src/ru/edu/pr06/Warehouse.java

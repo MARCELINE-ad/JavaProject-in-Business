@@ -1,0 +1,11 @@
+Expected exit code 1; all eight rows deliberately invalid.
+FAIL data/1 line=2 A expected=OK:qty=99 actual=OK:qty=1
+FAIL data/2 line=3 B expected=OK:qty=1 actual=SKIP:quantity is not an integer
+FAIL data/3 line=4 C expected=OK:qty=1 actual=SKIP:category not found: UNKNOWN
+FAIL data/4 line=5: surrounding whitespace is forbidden
+FAIL data/5 line=6 E expected=OK:qty=1 actual=SKIP:quantity must be >= 0 (quantity < 0)
+FAIL data/6 line=7: invalid expected
+FAIL data/7 line=8: incorrect column count
+FAIL data/8 line=9 H expected=SKIP:must fail actual=OK:qty=1
+Catalog: items=2 movements=0
+TOTAL PASS=0 FAIL=8

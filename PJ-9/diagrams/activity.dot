@@ -1,0 +1,33 @@
+digraph Activity {
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.35, ranksep=0.22, dpi=180, size="7,9!"];
+ node [shape=box, style="rounded,filled", fontname="Times New Roman", fontsize=14, color="#334E68", fillcolor="#F1F5F9", margin="0.15,0.09"];
+ edge [fontname="Times New Roman", fontsize=12, color="#334E68"];
+ start [label="Начало складской операции", shape=oval, fillcolor="#E2F0D9"];
+ input [label="Получить тип операции, код\nи количество q", shape=parallelogram];
+ positive [label="q > 0?\nВариант 9А", shape=diamond, fillcolor="#FFF2CC"];
+ find [label="Найти позицию по коду в Map"];
+ exists [label="Позиция существует?", shape=diamond, fillcolor="#FFF2CC"];
+ type [label="Тип операции?", shape=diamond];
+ receive [label="Приход не переполнит int?", shape=diamond, fillcolor="#FFF2CC"];
+ issue [label="Для выдачи хватает остатка?", shape=diamond, fillcolor="#FFF2CC"];
+ update [label="Изменить остаток: increase / decrease\nЗаписать успешное движение\nRECEIVE / ISSUE", fillcolor="#E2F0D9"];
+ error [label="Сообщить IllegalArgumentException\nОстаток и журнал не меняются", fillcolor="#FCE4D6"];
+ finish [label="Вернуть управление вызывающему коду", shape=oval];
+ summary [label="Сводка по категориям вычисляется\nпо запросу totalsByCategory.\nОтдельный кеш не хранится.", shape=note, fillcolor="#F8FAFC"];
+ start -> input -> positive;
+ positive -> find [label="да", weight=8];
+ positive -> error [label="нет"];
+ find -> exists;
+ exists -> type [label="да", weight=8];
+ exists -> error [label="нет"];
+ type -> receive [label="RECEIVE"];
+ type -> issue [label="ISSUE"];
+ {rank=same; receive; issue;}
+ receive -> update [label="да"];
+ receive -> error [label="нет"];
+ issue -> update [label="да"];
+ issue -> error [label="нет"];
+ update -> finish;
+ error -> finish;
+ finish -> summary [style=dashed, arrowhead=none, label="примечание", fontsize=10];
+}

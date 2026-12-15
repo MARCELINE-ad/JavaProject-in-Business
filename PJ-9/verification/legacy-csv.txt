@@ -1,0 +1,5 @@
+PASS data/1 line=2 NB-01 expected=load success actual=OK:qty=12
+PASS data/2 line=3 MN-01 expected=load success actual=OK:qty=7
+PASS data/3 line=4 KB-01 expected=load success actual=OK:qty=20
+Catalog: items=3 movements=0
+TOTAL PASS=3 FAIL=0

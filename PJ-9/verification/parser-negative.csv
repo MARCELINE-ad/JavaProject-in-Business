@@ -1,0 +1,9 @@
+code;name;category;quantity;expected
+A;Item;COMPUTER;1;OK:qty=99
+B;Item;COMPUTER;bad;OK:qty=1
+C;Item;UNKNOWN;1;OK:qty=1
+ D;Item;COMPUTER;1;SKIP:surrounding
+E;Item;COMPUTER;-1;OK:qty=1
+F;Item;COMPUTER;1;BOGUS
+G;Item;COMPUTER;1;OK:qty=1;EXTRA
+H;Item;COMPUTER;1;SKIP:must fail

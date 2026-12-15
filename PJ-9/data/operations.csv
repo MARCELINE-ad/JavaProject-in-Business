@@ -1,0 +1,16 @@
+action;code;quantity;expected
+# Variant A: zero operations must not change stock or movement history.
+RECEIVE;V-R0;0;ERROR:IAE
+ISSUE;V-I0;0;ERROR:IllegalArgumentException
+# Variant B: zero successful operations so far.
+COUNT;;0;OK:movements=0
+RECEIVE;V-R1;3;OK:qty=3,movements=1
+ISSUE;V-I1;1;OK:qty=0,movements=2
+COUNT;;0;OK:movements=2
+# Errors preserve the two existing movement records and all stock totals.
+ISSUE;V-H;20;ERROR:IAE
+RECEIVE;MISSING;1;ERROR:IAE
+ISSUE;MISSING;1;ERROR:IAE
+RECEIVE;V-R1;-1;ERROR:IAE
+ISSUE;V-H;-1;ERROR:IAE
+COUNT;;0;OK:movements=2

@@ -1,0 +1,81 @@
+INPUT
+add NB-01 Ноутбук учебный COMPUTER 12
+add MN-01 Monitor DISPLAY 7
+receive NB-01 0
+issue NB-01 0
+movements
+receive NB-01 5
+issue NB-01 3
+find COMPUTER
+totals
+movements
+issue NB-01 100
+receive MISSING 1
+add NB-01 Duplicate COMPUTER 1
+add BAD Broken UNKNOWN 1
+receive NB-01 not-a-number
+find UNKNOWN
+receive NB-01
+BOGUS
+movements
+issue NB-01 14
+find COMPUTER
+totals
+movements
+exit
+
+OUTPUT
+Warehouse | variant 9 | empty catalog
+add <code> <name> <category> <qty> | receive <code> <qty> | issue <code> <qty>
+find <category> | totals | movements | exit (or empty line)
+ADDED NB-01
+items=1 movements=0
+ADDED MN-01
+items=2 movements=0
+ERROR IllegalArgumentException: operation quantity must be > 0: 0
+items=2 movements=0
+ERROR IllegalArgumentException: operation quantity must be > 0: 0
+items=2 movements=0
+movements=0
+items=2 movements=0
+OK receive NB-01 quantity=17
+items=2 movements=1
+OK issue NB-01 quantity=14
+items=2 movements=2
+NB-01 | Ноутбук учебный | COMPUTER | qty=14
+found=1
+items=2 movements=2
+COMPUTER=14
+DISPLAY=7
+items=2 movements=2
+movements=2
+items=2 movements=2
+ERROR IllegalArgumentException: quantity cannot become negative
+items=2 movements=2
+ERROR IllegalArgumentException: code not found: MISSING
+items=2 movements=2
+ERROR IllegalArgumentException: code already exists: NB-01
+items=2 movements=2
+ERROR IllegalArgumentException: No enum constant ru.edu.pr06.Category.UNKNOWN
+items=2 movements=2
+ERROR NumberFormatException: For input string: "not-a-number"
+items=2 movements=2
+ERROR IllegalArgumentException: No enum constant ru.edu.pr06.Category.UNKNOWN
+items=2 movements=2
+ERROR IllegalArgumentException: receive code qty
+items=2 movements=2
+ERROR IllegalArgumentException: unknown command: BOGUS
+items=2 movements=2
+movements=2
+items=2 movements=2
+OK issue NB-01 quantity=0
+items=2 movements=3
+NB-01 | Ноутбук учебный | COMPUTER | qty=0
+found=1
+items=2 movements=3
+COMPUTER=0
+DISPLAY=7
+items=2 movements=3
+movements=3
+items=2 movements=3
+Interactive session ended.

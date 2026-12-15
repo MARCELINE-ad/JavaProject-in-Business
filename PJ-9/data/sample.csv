@@ -1,0 +1,16 @@
+code;name;category;quantity;expected
+# Appendix A: the entire file loads into a single warehouse.
+NB-01;Notebook;COMPUTER;12;OK:qty=12
+MN-01;Monitor;DISPLAY;7;OK:qty=7
+KB-01;Keyboard;PERIPHERAL;20;OK:qty=20
+SW-01;Switch;NETWORK;5;OK:qty=5
+NB-01;Notebook Pro;COMPUTER;3;SKIP:code already exists
+XX-01;Broken;COMPUTER;-5;SKIP:quantity < 0
+YY-01;Unknown;UNKNOWN;10;SKIP:category not found
+ZP-01;Zero Item;PERIPHERAL;0;OK:qty=0
+# Exactly 5 additional variant-9 fixtures, used by data/operations.csv.
+V-R0;Zero Receive;COMPUTER;0;OK:qty=0
+V-I0;Zero Issue;DISPLAY;4;OK:qty=4
+V-R1;Positive Receive;NETWORK;0;OK:qty=0
+V-I1;Exact Issue;PERIPHERAL;1;OK:qty=1
+V-H;History Check;COMPUTER;6;OK:qty=6
