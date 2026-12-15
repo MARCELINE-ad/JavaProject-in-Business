@@ -1,0 +1,12 @@
+Interactive BusinessTrip. Demo clock: 2026-11-19
+SUBMIT | APPROVE | REJECT:reason | CANCEL | COMPLETE[:yyyy-MM-dd] | SUBMITTED_DATE | STATUS
+NEW id yyyy-MM-dd yyyy-MM-dd | exit | empty line. Demo only: DAY+N
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+ERROR DateTimeParseException: Text 'not-a-date' could not be parsed at index 0
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+ERROR IllegalArgumentException: unknown action: BOGUS
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+ERROR DateTimeParseException: Text 'not-a-date' could not be parsed at index 0
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+Interactive session ended.

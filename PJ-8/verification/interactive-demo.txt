@@ -1,0 +1,46 @@
+INPUT
+SUBMIT
+APPROVE
+SUBMITTED_DATE
+DAY+1
+APPROVE
+COMPLETE
+DAY+1
+COMPLETE
+CANCEL
+NEW BAD 2026-12-05 2026-12-01
+STATUS
+NEW R 2026-12-01 2026-12-03
+SUBMIT
+REJECT:abc
+REJECT:Budget was not approved
+STATUS
+exit
+
+OUTPUT
+Interactive BusinessTrip. Demo clock: 2026-11-19
+SUBMIT | APPROVE | REJECT:reason | CANCEL | COMPLETE[:yyyy-MM-dd] | SUBMITTED_DATE | STATUS
+NEW id yyyy-MM-dd yyyy-MM-dd | exit | empty line. Demo only: DAY+N
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalStateException: approve requires at least 1 calendar day after 2026-11-19
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-20 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-20 id=DEMO status=APPROVED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalStateException: complete possible only on or after 2026-11-21
+today=2026-11-20 id=DEMO status=APPROVED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-21 id=DEMO status=APPROVED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-21 id=DEMO status=COMPLETED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalStateException: Transition COMPLETED -> CANCELLED is not allowed
+today=2026-11-21 id=DEMO status=COMPLETED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalArgumentException: start must be <= end
+today=2026-11-21 id=DEMO status=COMPLETED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-21 id=DEMO status=COMPLETED submittedDate=2026-11-19 rejectionReason=null
+today=2026-11-21 id=R status=DRAFT submittedDate=null rejectionReason=null
+today=2026-11-21 id=R status=SUBMITTED submittedDate=2026-11-21 rejectionReason=null
+ERROR IllegalArgumentException: rejectionReason must be at least 10 characters and not blank
+today=2026-11-21 id=R status=SUBMITTED submittedDate=2026-11-21 rejectionReason=null
+today=2026-11-21 id=R status=REJECTED submittedDate=2026-11-21 rejectionReason=Budget was not approved
+today=2026-11-21 id=R status=REJECTED submittedDate=2026-11-21 rejectionReason=Budget was not approved
+Interactive session ended.

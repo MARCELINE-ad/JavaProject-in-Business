@@ -1,0 +1,91 @@
+PASS unit/1 constructor valid -> DRAFT
+PASS unit/2 constructor null id
+PASS unit/3 constructor empty id
+PASS unit/4 constructor null start
+PASS unit/5 constructor start > end
+PASS unit/6 submit from DRAFT
+PASS unit/7 submit twice
+PASS unit/8 approve from SUBMITTED on next day
+PASS unit/9 approve from DRAFT
+PASS unit/10 reject reason length 10
+PASS unit/11 reject reason length 3
+PASS unit/12 reject from DRAFT
+PASS unit/13 cancel from DRAFT
+PASS unit/14 cancel from COMPLETED
+PASS unit/15 complete on end date
+PASS unit/16 complete from SUBMITTED
+PASS unit/17 complete before end
+PASS unit/18 getRejectionReason retains exact value
+PASS unit/19 variant A same-day approve blocked
+PASS unit/20 variant A next-day approve allowed
+PASS unit/21 variant B date absent before submit
+PASS unit/22 variant B date recorded on submit
+PASS unit/23 constructor blank id
+PASS unit/24 constructor null end
+PASS unit/25 constructor equal dates
+PASS unit/26 reject null reason
+PASS unit/27 reject length 9
+PASS unit/28 reject blank reason
+PASS unit/29 cancel from SUBMITTED
+PASS unit/30 cancel from APPROVED
+PASS unit/31 complete null today
+PASS unit/32 variant A multiple days allowed
+PASS unit/33 variant A clock rollback blocked
+PASS unit/34 variant B failed submit preserves date
+PASS unit/35 variant B date retained after approve
+PASS unit/36 service create and filter
+PASS unit/37 service result list is immutable
+PASS unit/38 service invalid create is not stored
+PASS unit/39 service null trip
+PASS unit/40 service null status
+PASS unit/41 constructor null clock
+PASS unit/42 service null clock
+PASS unit/43 variant B date retained after reject
+PASS unit/44 variant B date retained after cancel
+PASS unit/45 complete after end
+PASS matrix/DRAFT/SUBMIT
+PASS matrix/DRAFT/APPROVE
+PASS matrix/DRAFT/REJECT
+PASS matrix/DRAFT/CANCEL
+PASS matrix/DRAFT/COMPLETE
+PASS matrix/SUBMITTED/SUBMIT
+PASS matrix/SUBMITTED/APPROVE
+PASS matrix/SUBMITTED/REJECT
+PASS matrix/SUBMITTED/CANCEL
+PASS matrix/SUBMITTED/COMPLETE
+PASS matrix/APPROVED/SUBMIT
+PASS matrix/APPROVED/APPROVE
+PASS matrix/APPROVED/REJECT
+PASS matrix/APPROVED/CANCEL
+PASS matrix/APPROVED/COMPLETE
+PASS matrix/REJECTED/SUBMIT
+PASS matrix/REJECTED/APPROVE
+PASS matrix/REJECTED/REJECT
+PASS matrix/REJECTED/CANCEL
+PASS matrix/REJECTED/COMPLETE
+PASS matrix/CANCELLED/SUBMIT
+PASS matrix/CANCELLED/APPROVE
+PASS matrix/CANCELLED/REJECT
+PASS matrix/CANCELLED/CANCEL
+PASS matrix/CANCELLED/COMPLETE
+PASS matrix/COMPLETED/SUBMIT
+PASS matrix/COMPLETED/APPROVE
+PASS matrix/COMPLETED/REJECT
+PASS matrix/COMPLETED/CANCEL
+PASS matrix/COMPLETED/COMPLETE
+PASS data/1 line=3 T-01 expected=OK:status=SUBMITTED actual=OK:status=SUBMITTED
+PASS data/2 line=4 T-02 expected=OK:status=SUBMITTED actual=OK:status=SUBMITTED
+PASS data/3 line=5 T-03 expected=OK:status=SUBMITTED actual=OK:status=SUBMITTED
+PASS data/4 line=6 T-04 expected=SKIP:start must be <= end actual=SKIP:start must be <= end
+PASS data/5 line=7  expected=SKIP:id is null or blank actual=SKIP:id is null or blank
+PASS data/6 line=8 T-05 expected=OK:status=SUBMITTED actual=OK:status=SUBMITTED
+PASS data/7 line=9 T-06 expected=ERROR:IllegalStateException actual=ERROR:IllegalStateException
+PASS data/8 line=10 T-07 expected=ERROR:ISE actual=ERROR:IllegalStateException
+PASS data/9 line=11 T-08 expected=OK:status=CANCELLED actual=OK:status=CANCELLED
+PASS data/10 line=12 T-09 expected=ERROR:ISE actual=ERROR:IllegalStateException
+PASS data/11 line=14 V-01 expected=ERROR:ISE actual=ERROR:IllegalStateException
+PASS data/12 line=15 V-02 expected=OK:status=APPROVED actual=OK:status=APPROVED
+PASS data/13 line=16 V-03 expected=OK:status=APPROVED actual=OK:status=APPROVED
+PASS data/14 line=17 V-04 expected=OK:submittedDate=null actual=OK:submittedDate=null
+PASS data/15 line=18 V-05 expected=OK:submittedDate=2026-10-01 actual=OK:submittedDate=2026-10-01
+TOTAL PASS=90 FAIL=0

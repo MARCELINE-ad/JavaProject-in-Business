@@ -1,0 +1,29 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.55, ranksep=0.5, dpi=240, size="9,8!"];
+  node [shape=plain, fontname="Times New Roman", fontsize=13];
+  edge [fontname="Times New Roman", fontsize=12, color="#334E68"];
+  trip [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#334E68">
+    <TR><TD BGCOLOR="#DBEAFE"><B>BusinessTrip</B></TD></TR>
+    <TR><TD ALIGN="LEFT">- id: String {final}<BR ALIGN="LEFT"/>- start, end: LocalDate {final}<BR ALIGN="LEFT"/>- clock: Clock {final}<BR ALIGN="LEFT"/>- status: TripStatus = DRAFT<BR ALIGN="LEFT"/>- rejectionReason: String<BR ALIGN="LEFT"/>- submittedDate: LocalDate<BR ALIGN="LEFT"/>- MIN_REASON_LENGTH: int = 10 {static final}</TD></TR>
+    <TR><TD ALIGN="LEFT" BORDER="1">+ BusinessTrip(id, start, end)<BR ALIGN="LEFT"/>+ BusinessTrip(id, start, end, clock)<BR ALIGN="LEFT"/>+ submit(): void<BR ALIGN="LEFT"/>+ approve(): void<BR ALIGN="LEFT"/>+ reject(reason: String): void<BR ALIGN="LEFT"/>+ cancel(): void<BR ALIGN="LEFT"/>+ complete(today: LocalDate): void<BR ALIGN="LEFT"/>+ getId(): String<BR ALIGN="LEFT"/>+ getStart(), getEnd(): LocalDate<BR ALIGN="LEFT"/>+ getStatus(): TripStatus<BR ALIGN="LEFT"/>+ getRejectionReason(): String<BR ALIGN="LEFT"/>+ getSubmittedDate(): LocalDate<BR ALIGN="LEFT"/>- requireStatus(required, target): void<BR ALIGN="LEFT"/>- transitionError(target): IllegalStateException</TD></TR>
+  </TABLE>>];
+  service [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#334E68">
+    <TR><TD BGCOLOR="#DBEAFE"><B>BusinessTripService</B></TD></TR>
+    <TR><TD ALIGN="LEFT">- trips: List&lt;BusinessTrip&gt; {final}<BR ALIGN="LEFT"/>- clock: Clock {final}</TD></TR>
+    <TR><TD ALIGN="LEFT" BORDER="1">+ BusinessTripService()<BR ALIGN="LEFT"/>+ BusinessTripService(clock: Clock)<BR ALIGN="LEFT"/>+ create(id, start, end): BusinessTrip<BR ALIGN="LEFT"/>+ findByStatus(status): List&lt;BusinessTrip&gt;<BR ALIGN="LEFT"/>+ addSubmittedDate(trip): LocalDate</TD></TR>
+  </TABLE>>];
+  status [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#334E68">
+    <TR><TD BGCOLOR="#DBEAFE">&lt;&lt;enumeration&gt;&gt;<BR/><B>TripStatus</B></TD></TR>
+    <TR><TD ALIGN="LEFT">DRAFT<BR ALIGN="LEFT"/>SUBMITTED<BR ALIGN="LEFT"/>APPROVED<BR ALIGN="LEFT"/>REJECTED<BR ALIGN="LEFT"/>CANCELLED<BR ALIGN="LEFT"/>COMPLETED</TD></TR>
+  </TABLE>>];
+  check [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#334E68">
+    <TR><TD BGCOLOR="#DBEAFE"><B>SelfCheck</B></TD></TR>
+    <TR><TD ALIGN="LEFT">+ main(args: String[]): void {static}<BR ALIGN="LEFT"/>- unitChecks(): void<BR ALIGN="LEFT"/>- dataChecks(file: Path): void<BR ALIGN="LEFT"/>- interactive(demoDate: LocalDate): void<BR ALIGN="LEFT"/>- MutableClock extends Clock</TD></TR>
+  </TABLE>>];
+  {rank=same; service; trip;}
+  {rank=same; check; status;}
+  service -> trip [label="хранит 0..*", arrowtail=odiamond, dir=both, arrowhead=none];
+  trip -> status [label="тип статуса", style=dashed, arrowhead=open];
+  check -> trip [label="проверяет", style=dashed, arrowhead=open];
+  check -> service [label="использует", style=dashed, arrowhead=open];
+}

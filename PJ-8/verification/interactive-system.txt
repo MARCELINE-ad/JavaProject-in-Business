@@ -1,0 +1,10 @@
+Interactive BusinessTrip. System clock.
+SUBMIT | APPROVE | REJECT:reason | CANCEL | COMPLETE[:yyyy-MM-dd] | SUBMITTED_DATE | STATUS
+NEW id yyyy-MM-dd yyyy-MM-dd | exit | empty line. Demo only: DAY+N
+today=2026-11-19 id=DEMO status=DRAFT submittedDate=null rejectionReason=null
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalStateException: approve requires at least 1 calendar day after 2026-11-19
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+ERROR IllegalArgumentException: DAY+N requires --interactive --date yyyy-MM-dd
+today=2026-11-19 id=DEMO status=SUBMITTED submittedDate=2026-11-19 rejectionReason=null
+Interactive session ended.

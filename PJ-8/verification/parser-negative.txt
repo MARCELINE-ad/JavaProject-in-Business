@@ -1,0 +1,10 @@
+Deliberately invalid cases: expected process exit code 1.
+FAIL data/1 line=2: Text 'bad' could not be parsed at index 0
+FAIL data/2 line=3: unknown action: BOGUS
+FAIL data/3 line=4: surrounding whitespace is forbidden
+FAIL data/4 line=5 M4 expected=OK:status=APPROVED actual=OK:status=SUBMITTED
+FAIL data/5 line=6 M5 expected=SKIP:reason actual=not a constructor error
+FAIL data/6 line=7: invalid expected ERROR:unknown
+FAIL data/7 line=8: expected 5 columns
+FAIL data/8 line=9: unknown action: DAY+-1
+TOTAL PASS=0 FAIL=8

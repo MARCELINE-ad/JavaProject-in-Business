@@ -1,0 +1,11 @@
+Original supplied ZIP SHA-256: 3df3ffac580b7b3caab9a816353614f1ff1b188d079e3f70666d9e2f5f8a95c4
+Original package preserved: src/ru/edu/pr05/
+Original BusinessTrip constructor and submit/approve/reject/cancel/complete(LocalDate) signatures preserved.
+Original supplied files (SHA-256):
+32a8400f0397e91cec2d3c6eefd5bfec6899d791c16e2aa8d648a556ae10e162  data/sample.csv
+b6432536f9fc6602d0c591f1860df19d867545fe6a19486e465902ea607d10e1  README.md
+e218f6d8f238a3a9f941f61ad5cc6adb3af2fe500ed09f3fd38b6f49cc0235b3  run_selfcheck.bat
+db053988820de252aa6d129ce7270f3e138386b27eed01505d3aa854e7951002  run_selfcheck.sh
+9510f5ceb42ebd15b32980c053b35e4bf841ca01ec1700b82dc4a9fe596e1731  src/ru/edu/pr05/BusinessTrip.java
+58d7516728bf60ac9918b18d9daf2d2041f6e33478457d52e6bc30bea2871e21  src/ru/edu/pr05/SelfCheck.java
+79ba85284c6f7a3c3e717b373bd364af44ac1aa113cf28b0afab776a4a0f6969  src/ru/edu/pr05/TripStatus.java
