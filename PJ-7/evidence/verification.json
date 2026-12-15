@@ -1,0 +1,13 @@
+{
+  "unit": 38,
+  "csv": 22,
+  "total": 60,
+  "failed": 0,
+  "interactive": "PASS",
+  "empty_line": "PASS",
+  "EOF": "PASS",
+  "exit": "PASS",
+  "negative_csv": 7,
+  "confirmed_csv": "PASS",
+  "windows_script": "PASS"
+}

@@ -1,0 +1,61 @@
+PASS unit/1 valid Product
+PASS unit/2 null id
+PASS unit/3 empty id
+PASS unit/4 null name
+PASS unit/5 zero price
+PASS unit/6 negative price
+PASS unit/7 valid OrderItem
+PASS unit/8 quantity 0
+PASS unit/9 quantity 101
+PASS unit/10 quantity 1
+PASS unit/11 quantity 100
+PASS unit/12 increase
+PASS unit/13 two products
+PASS unit/14 merge same id
+PASS unit/15 total
+PASS unit/16 confirm
+PASS unit/17 confirm empty
+PASS unit/18 add confirmed
+PASS variant/A1 round down
+PASS variant/A2 half rounds up
+PASS variant/A3 round complete sum
+PASS variant/B1 rounded down long
+PASS variant/B2 rounded up long
+PASS variant/B3 empty rounded total
+PASS extra/1 remove and recalculate
+PASS extra/2 remove confirmed
+PASS extra/3 confirm twice
+PASS extra/4 unmodifiable list
+PASS extra/5 detached items
+PASS extra/6 increase overflow
+PASS extra/7 delta zero
+PASS extra/8 null product
+PASS extra/9 null employee
+PASS extra/10 failed merge is atomic
+PASS extra/11 blank name
+PASS extra/12 NaN price
+PASS extra/13 infinite price
+PASS extra/14 snapshot
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+PASS data/9
+PASS data/10
+PASS data/11
+PASS data/12
+PASS data/13
+PASS data/14
+PASS data/15
+PASS data/16
+PASS data/17
+PASS data/18
+PASS data/19
+PASS data/20
+PASS data/21
+PASS data/22
+TOTAL: 60 PASS, 0 FAIL

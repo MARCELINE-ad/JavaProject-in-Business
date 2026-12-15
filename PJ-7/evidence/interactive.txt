@@ -1,0 +1,17 @@
+add;id;name;price;quantity | remove;id | items | total | rounded | confirm | new | exit
+ERROR: order is empty
+OK add
+OK add
+P1;Mouse;10.49;qty=2
+positions=1;total=21
+rounded=21
+OK add
+positions=2;total=22
+status=CONFIRMED
+ERROR: order is confirmed
+ERROR: order is confirmed
+ERROR: order is confirmed
+status=DRAFT
+ERROR: price must be > 0, got -1.0
+OK add
+positions=1;total=2

@@ -1,0 +1,24 @@
+productId;name;price;quantity;expected
+M01;Monitor 27;32990;2;OK:qty=2
+K01;Keyboard;4490;3;OK:qty=3
+M02;Monitor 32;45000;1;OK:qty=1
+P01;Printer;15000;1;OK:qty=1
+M01;Monitor 27;32990;1;OK:merged,qty=3
+X01;Broken;-100;1;SKIP:price must be > 0
+Z01;Zero;0;1;SKIP:price must be > 0
+Q00;Cable;100;0;SKIP:quantity must be in [1, 100]
+Q101;Cable;100;101;SKIP:quantity must be in [1, 100]
+L01;Lamp;1000;1;OK:qty=1
+L02;Lamp Pro;2000;100;OK:qty=100
+C01;Cable;500;5;OK:qty=5
+C02;Cable Pro;1500;2;OK:qty=2
+TOTAL;positions=8;sum=378940
+# Variant 9: check the complete accumulated sum after every decimal addition
+D01;Rounding 49;0.49;1;OK:qty=1
+TOTAL;positions=9;sum=378940
+D02;Rounding 50;0.01;1;OK:qty=1
+TOTAL;positions=10;sum=378941
+D03;Rounding 99;0.49;1;OK:qty=1
+TOTAL;positions=11;sum=378941
+D04;Rounding integer;0.01;1;OK:qty=1
+TOTAL;positions=12;sum=378941

@@ -1,0 +1,17 @@
+digraph Classes {
+  graph [rankdir=LR,dpi=180];
+  node [shape=record,fontname="Times New Roman",fontsize=14];
+  p [label="{Product|- id: String \\{final\\}\\l- name: String \\{final\\}\\l- price: double \\{final\\}\\l+ Product(String,String,double)\\l+ getId(): String\\l+ getName(): String\\l+ getPrice(): double\\l}"];
+  oi [label="{OrderItem|- product: Product \\{final\\}\\l- quantity: int\\l+ OrderItem(Product,int)\\l+ increase(int): void\\l+ getProduct(): Product\\l+ getQuantity(): int\\l+ getLineTotal(): double\\l}"];
+  o [label="{Order|- employee: Employee \\{final\\}\\l- items: List\\<OrderItem\\> \\{final\\}\\l- status: OrderStatus\\l+ Order(Employee)\\l+ addProduct(Product,int): void\\l+ removeProduct(String): void\\l+ total(): double\\l+ confirm(): void\\l+ getItems(): List\\<OrderItem\\>\\l+ getStatus(): OrderStatus\\l+ getEmployee(): Employee\\l}"];
+  e [label="{«record» Employee|id: String; fullName: String\\l+ Employee(String,String)\\l+ id(): String\\l+ fullName(): String\\l}"];
+  st [label="{«enum» OrderStatus|DRAFT\\lCONFIRMED\\l}"];
+  s [label="{OrderService|+ createOrder(Employee): Order\\l+ addRoundedTotal(Order): long\\l}"];
+  sc [label="{SelfCheck|+ main(String[]): void \\{static\\}\\l}"];
+  o -> oi [dir=both,arrowtail=diamond,label="0..*"];
+  oi -> p [label="1"];
+  o -> e [label="1"];
+  o -> st [label="status"];
+  s -> o [style=dashed,label="creates"];
+  sc -> s [style=dashed,label="uses"];
+}

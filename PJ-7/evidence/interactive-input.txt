@@ -1,0 +1,17 @@
+confirm
+add;P1;Mouse;10.49;1
+add;P1;Mouse;10.49;1
+items
+total
+rounded
+add;P2;Cable;0.52;1
+total
+confirm
+remove;P1
+add;P3;Lamp;20;1
+confirm
+new
+add;P4;Error;-1;1
+add;P4;Lamp;1.50;1
+total
+exit
