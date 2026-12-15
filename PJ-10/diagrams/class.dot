@@ -1,0 +1,30 @@
+digraph Classes {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45, dpi=180, size="9,10!"];
+node [shape=plain, fontname="Times New Roman", fontsize=13];
+edge [fontname="Times New Roman", fontsize=11, color="#334E68"];
+factory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#DBEAFE"><B>DeliveryPolicyFactory</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ get(type): DeliveryPolicy</TD></TR></TABLE>>];
+service [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#DBEAFE"><B>DeliveryService</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">- factory: DeliveryPolicyFactory {final}</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ DeliveryService(factory)<BR ALIGN="LEFT"/>+ calculate(request): double<BR ALIGN="LEFT"/>+ addScheduledCost(service, request): double</TD></TR></TABLE>>];
+request [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>&lt;&lt;record&gt;&gt;<BR/>DeliveryRequest</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">type: DeliveryType<BR ALIGN="LEFT"/>distanceKm: double<BR ALIGN="LEFT"/>weightKg: double<BR ALIGN="LEFT"/>orderAmount: double</TD></TR></TABLE>>];
+policy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;interface&gt;&gt;<BR/>DeliveryPolicy</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ supports(request): boolean<BR ALIGN="LEFT"/>+ calculateCost(request): double</TD></TR></TABLE>>];
+type [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>&lt;&lt;enumeration&gt;&gt;<BR/>DeliveryType</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">STANDARD<BR ALIGN="LEFT"/>EXPRESS<BR ALIGN="LEFT"/>PICKUP<BR ALIGN="LEFT"/>SCHEDULED</TD></TR></TABLE>>];
+standard [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>StandardCourierPolicy</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ supports(request): boolean<BR ALIGN="LEFT"/>+ calculateCost(request): double</TD></TR></TABLE>>];
+express [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>ExpressPolicy</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ supports(request): boolean<BR ALIGN="LEFT"/>+ calculateCost(request): double</TD></TR></TABLE>>];
+pickup [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>PickupPolicy</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ supports(request): boolean<BR ALIGN="LEFT"/>+ calculateCost(request): double</TD></TR></TABLE>>];
+scheduled [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#E2F0D9"><B>ScheduledPolicy<BR/>Вариант 9А</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ supports(request): boolean<BR ALIGN="LEFT"/>+ calculateCost(request): double</TD></TR></TABLE>>];
+self [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ main(args): void<BR ALIGN="LEFT"/>- unitChecks(): void<BR ALIGN="LEFT"/>- dataChecks(path): void<BR ALIGN="LEFT"/>- interactive(): void</TD></TR></TABLE>>];
+{rank=same; factory; service; request;}
+{rank=same; policy; type;}
+{rank=same; standard; express;}
+{rank=same; pickup; scheduled; self;}
+service -> factory [dir=both,arrowtail=odiamond,arrowhead=none,label="использует",constraint=false];
+factory -> policy [style=dashed,arrowhead=open,label="выбирает"];
+request -> type [style=dashed,arrowhead=open,label="тип"];
+policy -> standard [dir=back,arrowtail=empty,arrowhead=none,style=dashed,label="implements"];
+policy -> express [dir=back,arrowtail=empty,arrowhead=none,style=dashed,label="implements"];
+policy -> pickup [dir=back,arrowtail=empty,arrowhead=none,style=dashed];
+policy -> scheduled [dir=back,arrowtail=empty,arrowhead=none,style=dashed];
+standard -> pickup [style=invis];
+express -> scheduled [style=invis];
+self -> service [style=dashed,arrowhead=open,label="вызывает",constraint=false];
+service -> request [style=dashed,arrowhead=open,label="получает",constraint=false];
+}

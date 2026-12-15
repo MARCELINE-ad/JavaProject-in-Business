@@ -1,0 +1,46 @@
+INPUT
+STANDARD 12 4.5 12000
+EXPRESS 5 1.2 4000
+PICKUP 0 10 8000
+SCHEDULED 12 4.5 12000
+scheduled STANDARD 12 4.5 12000
+scheduled EXPRESS 5 15 3000
+SCHEDULED 0 100 0
+STANDARD 10 25 5000
+EXPRESS 5 15 3000
+BOGUS 1 1 1
+STANDARD -1 1 1
+SCHEDULED 5 NaN 1
+SCHEDULED 5 Infinity 1
+STANDARD 1,5 1 1
+STANDARD 1 1
+SCHEDULED 1e308 1 0
+PICKUP 50 100 100000
+STANDARD 0 0 0
+exit
+
+OUTPUT
+Delivery calculator | practice 10 | variant 9
+TYPE distanceKm weightKg orderAmount
+Types: STANDARD EXPRESS PICKUP SCHEDULED. Decimal point: .
+Variant B: scheduled TYPE distanceKm weightKg orderAmount
+exit or empty line to finish
+type=STANDARD cost=600.0
+type=EXPRESS cost=1040.0
+type=PICKUP cost=0.0
+type=SCHEDULED cost=480.0
+type=SCHEDULED cost=480.0
+type=SCHEDULED cost=200.0
+type=SCHEDULED cost=0.0
+ERROR IllegalArgumentException: Unsupported delivery
+ERROR IllegalArgumentException: Unsupported delivery
+ERROR IllegalArgumentException: unknown delivery type: BOGUS
+ERROR IllegalArgumentException: distance, weight and order must be >= 0
+ERROR IllegalArgumentException: numbers must be finite
+ERROR IllegalArgumentException: numbers must be finite
+ERROR NumberFormatException: For input string: "1,5"
+ERROR IllegalArgumentException: enter TYPE distance weight order
+ERROR IllegalArgumentException: calculated cost exceeds numeric range
+type=PICKUP cost=0.0
+type=STANDARD cost=500.0
+Interactive session ended.

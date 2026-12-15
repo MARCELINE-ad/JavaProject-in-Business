@@ -1,0 +1,15 @@
+type;distanceKm;weightKg;orderAmount;expected
+# Seven base rows from section 1.4.
+STANDARD;12;4.5;12000;OK:cost=600.0
+EXPRESS;5;1.2;4000;OK:cost=1040.0
+PICKUP;0;10;8000;OK:cost=0.0
+STANDARD;5;1.0;500;OK:cost=500.0
+EXPRESS;20;5.0;10000;OK:cost=2100.0
+STANDARD;10;25;5000;SKIP:weight exceeds limit
+EXPRESS;5;15;3000;SKIP:weight exceeds limit
+# Exactly five additional variant-9 rows.
+SCHEDULED;12;4.5;12000;OK:cost=480.0
+SCHEDULED;0;100;0;OK:cost=0.0
+SCHEDULED;2.5;50;5000;OK:cost=100.0
+SCHEDULED;50;100;0;OK:cost=2000.0
+SCHEDULED;5;250;1000000;OK:cost=200.0

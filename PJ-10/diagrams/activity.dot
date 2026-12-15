@@ -1,0 +1,25 @@
+digraph Activity {
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.3, ranksep=0.25, dpi=180, size="7,9!"];
+ node [shape=box, style="rounded,filled", fontname="Times New Roman", fontsize=14, color="#334E68", fillcolor="#F1F5F9", margin="0.14,0.09"];
+ edge [fontname="Times New Roman", fontsize=12, color="#334E68"];
+ start [label="Начало расчёта", shape=oval, fillcolor="#E2F0D9"];
+ input [label="Получить корректный DeliveryRequest:\nтип, расстояние, вес, сумму заказа", shape=parallelogram];
+ query [label="Вызван addScheduledCost?", shape=diamond, fillcolor="#FFF2CC"];
+ convert [label="Вариант 9Б: создать новый запрос\nс типом SCHEDULED, сохранив\nрасстояние, вес и сумму заказа\nПередать его service.calculate"];
+ factory [label="В DeliveryService получить политику\nчерез DeliveryPolicyFactory.get(type)\nВариант 9А: SCHEDULED → ScheduledPolicy"];
+ support [label="Проверить возможность доставки:\nвызвать policy.supports(request)"];
+ allowed [label="Политика поддерживает запрос?", shape=diamond, fillcolor="#FFF2CC"];
+ calculate [label="Вызвать policy.calculateCost(request)\nполиморфно, без выбора формулы в Service\nScheduledPolicy: расстояние × 40", fillcolor="#E2F0D9"];
+ returned [label="Вернуть стоимость вызывающему коду"];
+ error [label="Выбросить IllegalArgumentException\nдля неподдерживаемой доставки", fillcolor="#FCE4D6"];
+ finish [label="Конец расчёта", shape=oval];
+ start -> input -> query;
+ query -> convert [label="да"];
+ query -> factory [label="нет"];
+ convert -> factory;
+ factory -> support -> allowed;
+ allowed -> calculate [label="да"];
+ allowed -> error [label="нет"];
+ calculate -> returned -> finish;
+ error -> finish;
+}

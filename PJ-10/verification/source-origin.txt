@@ -1,0 +1,18 @@
+Original ZIP SHA-256: bc9aaaf711fe4e2cc8fc98986f309b3953b731f5d0a583d26f4981be690d960c
+The supplied starter_project was copied and modified in ru.edu.pr07; no new project was generated.
+All five TODO signatures preserved. Record DeliveryRequest, DeliveryPolicy and PickupPolicy unchanged byte-for-byte.
+DeliveryService.calculate body unchanged; variant B adds a separate public method.
+Original supplied files:
+aee4b0481d390a7e51458cb386dfd1a9e99a84c3d9ee285c8f5d74795ec32dd0  data/sample.csv
+3c3cca6785a859126db041163d463ee611ab737a285e73d512eaf20c24f38771  README.md
+41baa9074c41187005d0046ac85bc6c7a088e83e96d5720b14dfa4d5b92fb37e  run_selfcheck.bat
+889c77d0815c781a5b104cfbf78fecb267bfbc7f22851c972db59772187f670a  run_selfcheck.sh
+0c9e6f9c1078641bca2978eec4a8e6520c7ccf627f9eb3239049c4cafab7a96e  src/ru/edu/pr07/DeliveryPolicy.java
+1b89d830aaa40421a267b3d8c46b05a6ac918c2e36b02adda207e3e62008ac4c  src/ru/edu/pr07/DeliveryPolicyFactory.java
+8d692c654cee57605003e26b9c7d96d558c119a5866608be2f98c0280ba0784a  src/ru/edu/pr07/DeliveryRequest.java
+f3eaa691b99df26c9230c84c644e182ae2e566550a11e0b893e457224150626a  src/ru/edu/pr07/DeliveryService.java
+684d099c504aa951875718dac58157f8995f0fd340dc42eef88cd0791690e7d4  src/ru/edu/pr07/DeliveryType.java
+b410ef27c324f5d311ee9f19e8dbe8803702206a276d33bce3dd91879287cae2  src/ru/edu/pr07/ExpressPolicy.java
+e0d79bece0087faecca0be64dbbbea7260ccd575b5fe712b48bc1f5c8e339245  src/ru/edu/pr07/PickupPolicy.java
+73f20415fdb6a39903aedd9abe82ec24e4b37ff24983c3fe44719eae22b3e36b  src/ru/edu/pr07/SelfCheck.java
+067e6d38ff08868ca68e005637c42d9cb5a7bc2a9694720751d3ee5c385105ca  src/ru/edu/pr07/StandardCourierPolicy.java

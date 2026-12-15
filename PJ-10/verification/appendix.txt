@@ -1,0 +1,13 @@
+PASS data/1 line=3 STANDARD expected=OK:cost=600.0 actual=OK:cost=600.0
+PASS data/2 line=4 STANDARD expected=OK:cost=500.0 actual=OK:cost=500.0
+PASS data/3 line=5 STANDARD expected=OK:cost=500.0 actual=OK:cost=500.0
+PASS data/4 line=6 EXPRESS expected=OK:cost=1040.0 actual=OK:cost=1040.0
+PASS data/5 line=7 EXPRESS expected=OK:cost=2100.0 actual=OK:cost=2100.0
+PASS data/6 line=8 EXPRESS expected=OK:cost=1020.0 actual=OK:cost=1020.0
+PASS data/7 line=9 PICKUP expected=OK:cost=0.0 actual=OK:cost=0.0
+PASS data/8 line=10 PICKUP expected=OK:cost=0.0 actual=OK:cost=0.0
+PASS data/9 line=11 STANDARD expected=SKIP:weight exceeds limit actual=SKIP:weight exceeds limit
+PASS data/10 line=12 EXPRESS expected=SKIP:weight exceeds limit actual=SKIP:weight exceeds limit
+PASS data/11 line=13 EXPRESS expected=SKIP:weight exceeds limit actual=SKIP:weight exceeds limit
+PASS data/12 line=14 STANDARD expected=OK:cost=500.0 actual=OK:cost=500.0
+TOTAL PASS=12 FAIL=0

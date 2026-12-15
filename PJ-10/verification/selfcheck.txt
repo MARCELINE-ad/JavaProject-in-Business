@@ -1,0 +1,65 @@
+PASS unit/1 Pickup supports any request
+PASS unit/2 Pickup cost is zero
+PASS unit/3 Standard supports weight 15
+PASS unit/4 Standard rejects EXPRESS type
+PASS unit/5 Standard rejects weight 25
+PASS unit/6 Standard 12 km costs 600
+PASS unit/7 Standard 5 km minimum 500
+PASS unit/8 Express supports weight 5
+PASS unit/9 Express rejects weight 15
+PASS unit/10 Express 5 km order 4000 costs 1040
+PASS unit/11 Express 20 km order 10000 costs 2100
+PASS unit/12 Factory STANDARD
+PASS unit/13 Factory EXPRESS
+PASS unit/14 Factory PICKUP
+PASS unit/15 Service STANDARD cost 600
+PASS unit/16 Service rejects unsupported Standard
+PASS unit/17 Service PICKUP cost zero
+PASS unit/18 Service EXPRESS cost 1040
+PASS unit/19 variant A Scheduled supports all types and heavy requests
+PASS unit/20 variant A Scheduled 12 km costs 480
+PASS unit/21 variant B converts Standard to Scheduled
+PASS unit/22 variant B zero distance costs zero
+PASS unit/23 Standard weight exactly 20
+PASS unit/24 Standard weight just above 20
+PASS unit/25 Express weight exactly 10
+PASS unit/26 Express weight just above 10
+PASS unit/27 Standard minimum boundary at 10 km
+PASS unit/28 Express boundary at 10 km
+PASS unit/29 Scheduled has no minimum
+PASS unit/30 Scheduled fractional distance
+PASS unit/31 Scheduled ignores weight and order
+PASS unit/32 Factory SCHEDULED
+PASS unit/33 Service SCHEDULED dispatch
+PASS unit/34 variant B converts overweight Express
+PASS unit/35 variant B preserves original record
+PASS unit/36 variant B null service
+PASS unit/37 variant B null request
+PASS unit/38 Factory null type rejected
+PASS unit/39 Standard null request unsupported
+PASS unit/40 Express rejects STANDARD type
+PASS unit/41 Pickup supports all request types
+PASS unit/42 Pickup stays free for heavy request
+PASS unit/43 DeliveryRequest record equality
+PASS unit/44 DeliveryType contains four values
+PASS unit/45 variant B delegates to supplied service and copies parameters
+PASS unit/46 Standard fractional tariff
+PASS unit/47 Express fractional surcharge
+PASS unit/48 Service repeated calls are independent
+PASS unit/49 Input rejects negative distance
+PASS unit/50 Input rejects negative weight
+PASS unit/51 Input rejects negative order
+PASS unit/52 Input rejects nonfinite weight
+PASS data/1 line=3 STANDARD expected=OK:cost=600.0 actual=OK:cost=600.0
+PASS data/2 line=4 EXPRESS expected=OK:cost=1040.0 actual=OK:cost=1040.0
+PASS data/3 line=5 PICKUP expected=OK:cost=0.0 actual=OK:cost=0.0
+PASS data/4 line=6 STANDARD expected=OK:cost=500.0 actual=OK:cost=500.0
+PASS data/5 line=7 EXPRESS expected=OK:cost=2100.0 actual=OK:cost=2100.0
+PASS data/6 line=8 STANDARD expected=SKIP:weight exceeds limit actual=SKIP:weight exceeds limit
+PASS data/7 line=9 EXPRESS expected=SKIP:weight exceeds limit actual=SKIP:weight exceeds limit
+PASS data/8 line=11 SCHEDULED expected=OK:cost=480.0 actual=OK:cost=480.0
+PASS data/9 line=12 SCHEDULED expected=OK:cost=0.0 actual=OK:cost=0.0
+PASS data/10 line=13 SCHEDULED expected=OK:cost=100.0 actual=OK:cost=100.0
+PASS data/11 line=14 SCHEDULED expected=OK:cost=2000.0 actual=OK:cost=2000.0
+PASS data/12 line=15 SCHEDULED expected=OK:cost=200.0 actual=OK:cost=200.0
+TOTAL PASS=64 FAIL=0

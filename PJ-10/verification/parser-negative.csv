@@ -1,0 +1,9 @@
+type;distanceKm;weightKg;orderAmount;expected
+STANDARD;12;4.5;12000;OK:cost=999
+BOGUS;1;1;1;SKIP:unknown
+ STANDARD;1;1;1;SKIP:whitespace
+EXPRESS;1;NaN;1;SKIP:numbers
+SCHEDULED;-1;1;1;SKIP:distance
+PICKUP;1;1;1;SKIP:must fail
+SCHEDULED;1;1;1;OK:cost=NaN
+STANDARD;1;1;1;OK:cost=500;EXTRA
