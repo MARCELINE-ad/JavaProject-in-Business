@@ -1,0 +1,10 @@
+ACCEPT line 2: R1 2026-10-01T10:00 / 2026-10-01T11:00
+REJECT line 3: R3: room is not available
+REJECT line 4: R3: room is not available
+ACCEPT line 5: R1 2026-10-01T11:20 / 2026-10-01T12:00
+ACCEPT line 6: R2 2026-10-01T10:00 / 2026-10-01T11:00
+ACCEPT line 7: R1 2026-10-01T23:30 / 2026-10-02T00:30
+REJECT line 8: R3: room is not available
+REJECT line 9: Text 'wrong-date' could not be parsed at index 0
+REJECT line 10: Expected 3 columns
+CSV RESULT: accepted=4, rejected=5

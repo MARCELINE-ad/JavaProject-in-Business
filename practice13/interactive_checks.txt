@@ -1,0 +1,7 @@
+Практика 13, вариант 9. Буфер: 20 минут.
+book;id;room;start;end;now | available;room;start;end
+load;room;YYYY-MM-DD | csv;path;now | exit
+Booking[id=B1, roomId=R1, start=2026-10-01T11:00, end=2026-10-01T12:00]
+false
+true
+0.041667

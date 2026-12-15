@@ -1,0 +1,38 @@
+PASS 1 | 01 record duration
+PASS 2 | 02 record accessors
+PASS 3 | 03 disjoint intervals
+PASS 4 | 04 partial overlap
+PASS 5 | 05 touching is NOT an overlap
+PASS 6 | 06 nested interval
+PASS 7 | 07 empty room available
+PASS 8 | 08 busy room unavailable
+PASS 9 | 09 availability does not save
+PASS 10 | 10 booking saved
+PASS 11 | 11 reversed/equal bounds
+PASS 12 | 12 duration 14 minutes
+PASS 13 | 13 duration 9 hours
+PASS 14 | 14 minimum 15 minutes
+PASS 15 | 15 maximum 8 hours
+PASS 16 | 16 past start
+PASS 17 | 17 conflict rejected
+PASS 18 | 18 touching rejected by 20-minute buffer
+PASS 19 | A1 gap 19 minutes rejected
+PASS 20 | A2 gap exactly 20 minutes accepted
+PASS 21 | B1 empty utilization is zero
+PASS 22 | B2 six hours = 0.25
+PASS 23 | gap before booking 19m59s
+PASS 24 | gap before booking exactly 20m
+PASS 25 | other room independent
+PASS 26 | 8 hours plus one second
+PASS 27 | 15 minutes minus one second
+PASS 28 | start exactly now allowed
+PASS 29 | rejected operation leaves storage unchanged
+PASS 30 | no save on failure
+PASS 31 | midnight duration = 1 hour
+PASS 32 | start-date utilization includes full midnight booking
+PASS 33 | next date ignores previous starts
+PASS 34 | utilization does not modify repository
+PASS 35 | overlapping raw data capped to 1
+PASS 36 | null bounds rejected
+PASS 37 | blank room rejected
+RESULT: 37/37 PASS
