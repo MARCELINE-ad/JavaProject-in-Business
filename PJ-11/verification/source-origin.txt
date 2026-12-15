@@ -1,0 +1,17 @@
+Original ZIP SHA-256: 5f4808682dc8c955c52fb34bfa4d1bd30d30ae16e8feffbe58e34f7f615cfaa3
+Supplied starter_project copied and completed in ru.edu.pr08; original method signatures preserved.
+Client/ClientDraft gain address as explicitly required by variant 9; repository unchanged byte-for-byte.
+Original supplied files:
+3803dad6da49c6f7ed8807a20bc39829296a4cc00e08acd2288cc948242b8fbe  data/sample.csv
+1aa2f932165b3d700d42da24f3a9a04191098d24c9f26db905a67f93741601e6  README.md
+8e91deba0a139e8b694671cc5d4f14d00906ae9ce36205b2f3e9c30ffe126983  run_selfcheck.bat
+65aab8abf9e997869b32a76168741c222b60f025e39b92561e942a64827591a6  run_selfcheck.sh
+b4de27f43d6097ebca6f2ff6d9348d0c4a529d83ba2f0ff60c106b7d690daf9f  src/ru/edu/pr08/Client.java
+550787c0e98b9a7cd046881514e007b92758aa5b824947cdffdb32acf84edd83  src/ru/edu/pr08/ClientCsvParser.java
+85ee232a0b8916e4c617504dc6df2782f96b43249092b2eceb0e3726dddacd03  src/ru/edu/pr08/ClientDraft.java
+b0c22ba701f47335f78a02f887b49084acd64b3c7f2cc3bc850df183794b6857  src/ru/edu/pr08/ClientImporter.java
+056255a254e95636810677723232ef19c43e95a0e805f23be04465fef18fcc8a  src/ru/edu/pr08/ClientRepository.java
+ab13676a3b81e2d7fd3c61777c1b639c412078e9b122cc4aee8b7ab65d97e149  src/ru/edu/pr08/ClientValidator.java
+017d48bc252e001714d0bcf3e6a57aa6321f94af7ea5f6616fe07b087b24e158  src/ru/edu/pr08/ImportError.java
+09d9a25c69323b9bd5775a3b39631804ab302e8b4d3be55bd104ad3fa06c8ec8  src/ru/edu/pr08/ImportResult.java
+f129602480575ec9db12bb889fbe5dc40c664ed39045252cd93e61b068728ef8  src/ru/edu/pr08/SelfCheck.java

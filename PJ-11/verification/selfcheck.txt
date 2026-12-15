@@ -1,0 +1,69 @@
+PASS unit/1 parser valid row with address
+PASS unit/2 parser rejects two fields
+PASS unit/3 parser empty row ignored
+PASS unit/4 validator INN 10 digits
+PASS unit/5 validator INN 12 digits
+PASS unit/6 validator INN 11 digits rejected
+PASS unit/7 validator letters in INN rejected
+PASS unit/8 validator valid email
+PASS unit/9 validator missing @ rejected
+PASS unit/10 validator empty email left part
+PASS unit/11 import three valid records
+PASS unit/12 import two bad records and continue
+PASS unit/13 missing file throws IOException
+PASS unit/14 header is not a record
+PASS unit/15 duplicate INN rejected
+PASS unit/16 empty lines ignored
+PASS unit/17 ImportResult accepted and rejected
+PASS unit/18 ImportError localized line number
+PASS unit/19 variant A address required
+PASS unit/20 variant A address 201 rejected
+PASS unit/21 variant B address length
+PASS unit/22 variant B null returns minus one
+PASS unit/23 address exactly 200 accepted
+PASS unit/24 address helper empty length zero
+PASS unit/25 blank address rejected
+PASS unit/26 parser preserves trailing empty address
+PASS unit/27 wrong header fails whole file
+PASS unit/28 empty file requires header
+PASS unit/29 comments preserve physical line numbers
+PASS unit/30 INN leading zeros preserved
+PASS unit/31 non-ASCII INN digits rejected
+PASS unit/32 email multiple @ rejected
+PASS unit/33 email empty right part rejected
+PASS unit/34 blank name rejected
+PASS unit/35 null draft rejected
+PASS unit/36 null parser input rejected
+PASS unit/37 parser extra fields rejected
+PASS unit/38 surrounding field spaces rejected
+PASS unit/39 result errors list immutable
+PASS unit/40 duplicate preserves original card
+PASS unit/41 duplicate against existing repository
+PASS unit/42 importFromFile alias
+PASS unit/43 parser error includes line number
+PASS unit/44 valid record after multiple failures saved
+PASS unit/45 one rejected record for multiple validation causes
+PASS unit/46 manual import shares repository
+PASS unit/47 null file path rejected
+PASS unit/48 minimal email a@b accepted
+PASS unit/49 address helper length 200
+PASS unit/50 address helper length 201
+PASS unit/51 parser comment ignored
+PASS unit/52 UTF-8 BOM header
+PASS data/1 line=3 expected=OK actual=OK
+PASS data/2 line=4 expected=SKIP:ИНН actual=SKIP:ИНН должен содержать 10 или 12 цифр
+PASS data/3 line=5 expected=OK actual=OK
+PASS data/4 line=6 expected=SKIP:email actual=SKIP:email должен содержать @
+PASS data/5 line=8 expected=OK actual=OK
+PASS data/6 line=9 expected=OK actual=OK
+PASS data/7 line=10 expected=SKIP:ИНН actual=SKIP:ИНН должен содержать 10 или 12 цифр
+PASS data/8 line=11 expected=SKIP:email actual=SKIP:email должен содержать @
+PASS data/9 line=12 expected=SKIP:email actual=SKIP:email должен содержать @
+PASS data/10 line=13 expected=SKIP:дубликат ИНН actual=SKIP:дубликат ИНН: 1234567890
+PASS data/11 line=15 expected=OK actual=OK
+PASS data/12 line=16 expected=SKIP:address обязателен actual=SKIP:address обязателен и не должен быть пустым
+PASS data/13 line=17 expected=OK actual=OK
+PASS data/14 line=18 expected=SKIP:не более 200 actual=SKIP:address должен содержать не более 200 символов
+PASS data/15 line=19 expected=OK actual=OK
+PASS data/summary accepted=7 rejected=8
+TOTAL PASS=68 FAIL=0

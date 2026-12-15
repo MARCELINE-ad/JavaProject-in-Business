@@ -1,0 +1,32 @@
+digraph Activity {
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.3, ranksep=0.22, dpi=180, size="8,10!"];
+ node [shape=box, style="rounded,filled", fontname="Times New Roman", fontsize=14, color="#334E68", fillcolor="#F1F5F9", margin="0.14,0.08"];
+ edge [fontname="Times New Roman", fontsize=12, color="#334E68"];
+ start [label="Начало импорта", shape=oval, fillcolor="#E2F0D9"];
+ open [label="Открыть UTF-8 файл через try-with-resources\nПроверить и пропустить заголовок\ninn;name;email;address"];
+ read [label="Прочитать следующую строку\nУвеличить физический номер строки"];
+ exists [label="Есть строка?", shape=diamond, fillcolor="#FFF2CC"];
+ skip [label="Пустая строка\nили комментарий?", shape=diamond, fillcolor="#FFF2CC"];
+ parse [label="Разобрать четыре поля; проверить ИНН, name, email\nВариант 9: адрес не пустой, длина ≤ 200\nДлину получить через addAddressLength\nПроверить отсутствие дубликата ИНН"];
+ valid [label="Запись прошла все проверки?", shape=diamond, fillcolor="#FFF2CC"];
+ save [label="Создать Client с адресом\nСохранить карточку\nУвеличить accepted", fillcolor="#E2F0D9"];
+ error [label="Записать ImportError:\nномер строки и причина\nПродолжить чтение", fillcolor="#FCE4D6"];
+ result [label="Закрыть файл\nВернуть ImportResult:\naccepted, rejected, ошибки"];
+ io [label="Закрыть открытый ресурс\nПередать IOException вызывающему коду\nЗавершить текущий импорт", fillcolor="#FCE4D6"];
+ finish [label="Конец", shape=oval];
+ start -> open -> read;
+ open -> io [label="ошибка открытия / заголовка"];
+ read -> exists;
+ exists -> skip [label="да"];
+ exists -> result [label="нет, EOF"];
+ skip -> read [label="да"];
+ skip -> parse [label="нет"];
+ parse -> valid;
+ valid -> save [label="да"];
+ valid -> error [label="нет: IAE"];
+ save -> read;
+ error -> read;
+ read -> io [style=dashed, label="ошибка чтения", constraint=false];
+ result -> finish;
+ io -> finish;
+}

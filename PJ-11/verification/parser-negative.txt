@@ -1,0 +1,11 @@
+Expected exit code 1: eight deliberately failing rows and one failing summary.
+FAIL data/1 line=2 expected=SKIP:must fail actual=OK
+FAIL data/2 line=3 expected=OK actual=SKIP:ИНН должен содержать 10 или 12 цифр
+FAIL data/3 line=4 expected=OK actual=SKIP:пробелы по краям полей запрещены
+FAIL data/4 line=5 expected=OK actual=SKIP:address обязателен и не должен быть пустым
+FAIL data/5 line=6 expected=OK actual=SKIP:address должен содержать не более 200 символов
+FAIL data/6 line=7 expected=BOGUS actual=OK
+FAIL data/7 line=8 expected=OK actual=SKIP:ожидается 4 поля: inn;name;email;address
+FAIL data/8 line=9 expected=OK actual=SKIP:дубликат ИНН: 1111111111
+FAIL data/summary accepted=2 rejected=6
+TOTAL PASS=0 FAIL=9

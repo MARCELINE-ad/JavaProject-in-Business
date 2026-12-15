@@ -1,0 +1,52 @@
+INPUT
+data/clients.csv
+find 8800000005
+length Москва
+line 9900000001;Ручной клиент;manual@example.com;Казань
+line 123;Плохой ИНН;manual@example.com;Казань
+line 9900000002;Нет адреса;manual@example.com;
+line 9900000001;Дубликат;new@example.com;Новый адрес
+find 9900000001
+not-present.csv
+data/sample.csv
+line 9900000003;После ошибки;after@example.com;Тула
+find 9900000003
+length ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА
+line 9900000004;Адрес200;a@b;АААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА
+line 9900000005;Адрес201;a@b;ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА
+find 9900000005
+exit
+
+OUTPUT
+Client import | practice 11 | variant 9
+Enter CSV file path (header inn;name;email;address).
+Manual: line inn;name;email;address | find INN | length ADDRESS | exit
+accepted=7 rejected=8
+строка 4: ИНН должен содержать 10 или 12 цифр
+строка 6: email должен содержать @
+строка 10: ИНН должен содержать 10 или 12 цифр
+строка 11: email должен содержать @
+строка 12: email должен содержать @
+строка 13: дубликат ИНН: 1234567890
+строка 16: address обязателен и не должен быть пустым
+строка 18: address должен содержать не более 200 символов
+Client[inn=8800000005, name=После ошибки, email=after@example.com, address=Омск]
+addressLength=6
+accepted=1 rejected=0
+accepted=0 rejected=1
+строка 2: ИНН должен содержать 10 или 12 цифр
+accepted=0 rejected=1
+строка 3: address обязателен и не должен быть пустым
+accepted=0 rejected=1
+строка 4: дубликат ИНН: 9900000001
+Client[inn=9900000001, name=Ручной клиент, email=manual@example.com, address=Казань]
+FILE ERROR: not-present.csv
+FILE ERROR: Ожидается заголовок inn;name;email;address
+accepted=1 rejected=0
+Client[inn=9900000003, name=После ошибки, email=after@example.com, address=Тула]
+addressLength=201
+accepted=1 rejected=0
+accepted=0 rejected=1
+строка 7: address должен содержать не более 200 символов
+not found
+Interactive session ended.

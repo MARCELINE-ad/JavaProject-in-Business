@@ -1,0 +1,19 @@
+inn;name;email;address;expected
+# Four original ZIP rows, adapted to the mandatory address field.
+7701234567;Alpha LLC;office@alpha.ru;Москва;OK
+123;Bad Inn;bad@example.com;Москва;SKIP:ИНН
+781234567890;Beta Inc;info@beta.com;Санкт-Петербург;OK
+7700000000;No Mail;wrongmail;Москва;SKIP:email
+# Six rows from section 1.4, adapted to the mandatory address field.
+1234567890;Иван Иванов;ivan@example.com;Москва;OK
+123456789012;Петрова Анна;anna@example.com;Тверь;OK
+123;Короткий ИНН;short@example.com;Москва;SKIP:ИНН
+1234567890;Без Email;;Москва;SKIP:email
+1234567890;Плохой Email;no_at_sign;Москва;SKIP:email
+1234567890;Дубль ИНН;ivan@example.com;Москва;SKIP:дубликат ИНН
+# Exactly five additional variant-9 rows: length 1, empty, 200, 201, valid after errors.
+8800000001;Короткий адрес;one@example.com;А;OK
+8800000002;Нет адреса;empty@example.com;;SKIP:address обязателен
+8800000003;Граница 200;max@example.com;АААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА;OK
+8800000004;Граница 201;long@example.com;ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА;SKIP:не более 200
+8800000005;После ошибки;after@example.com;Омск;OK

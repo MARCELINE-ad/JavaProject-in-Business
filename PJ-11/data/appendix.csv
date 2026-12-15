@@ -1,0 +1,12 @@
+inn;name;email;address;expected
+1234567890;Иван Иванов;ivan@example.com;Москва;OK
+123456789012;Петрова Анна;anna@example.com;Тверь;OK
+9876543210;Сидоров Пётр;petr@example.com;Омск;OK
+12345678901;Короткий ИНН;short@example.com;Москва;SKIP:10 или 12 цифр
+12345abc90;Буквы ИНН;letters@example.com;Москва;SKIP:только цифры
+1234567890;Без Собаки;no_at_sign;Москва;SKIP:email
+1234567890;Пустой Email;@example.com;Москва;SKIP:пустая левая часть
+1234567890;Дубль ИНН;ivan2@example.com;Москва;SKIP:дубликат ИНН
+1234567890;Только Два Поля;SKIP:ожидается 4 поля
+
+5555555555;После Ошибки;after@example.com;Омск;OK

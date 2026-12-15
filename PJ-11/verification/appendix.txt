@@ -1,0 +1,12 @@
+PASS data/1 line=2 expected=OK actual=OK
+PASS data/2 line=3 expected=OK actual=OK
+PASS data/3 line=4 expected=OK actual=OK
+PASS data/4 line=5 expected=SKIP:10 или 12 цифр actual=SKIP:ИНН должен содержать 10 или 12 цифр
+PASS data/5 line=6 expected=SKIP:только цифры actual=SKIP:ИНН должен содержать только цифры
+PASS data/6 line=7 expected=SKIP:email actual=SKIP:email должен содержать @
+PASS data/7 line=8 expected=SKIP:пустая левая часть actual=SKIP:email: пустая левая часть
+PASS data/8 line=9 expected=SKIP:дубликат ИНН actual=SKIP:дубликат ИНН: 1234567890
+PASS data/9 line=10 expected=SKIP:ожидается 4 поля actual=SKIP:ожидается 4 поля: inn;name;email;address
+PASS data/10 line=12 expected=OK actual=OK
+PASS data/summary accepted=4 rejected=6
+TOTAL PASS=11 FAIL=0

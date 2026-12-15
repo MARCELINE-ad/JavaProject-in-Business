@@ -1,0 +1,26 @@
+digraph Classes {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.4, ranksep=0.45, dpi=180, size="9,10!"];
+node [shape=plain, fontname="Times New Roman", fontsize=13];
+edge [fontname="Times New Roman", fontsize=11, color="#334E68"];
+self [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#DBEAFE"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ main(args): void<BR ALIGN="LEFT"/>- unitChecks(): void<BR ALIGN="LEFT"/>- dataChecks(path): void<BR ALIGN="LEFT"/>- interactive(): void</TD></TR></TABLE>>];
+importer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#DBEAFE"><B>ClientImporter</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">- parser: ClientCsvParser<BR ALIGN="LEFT"/>- validator: ClientValidator<BR ALIGN="LEFT"/>- repository: ClientRepository</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ ClientImporter(repository)<BR ALIGN="LEFT"/>+ importFile(path): ImportResult<BR ALIGN="LEFT"/>+ importFromFile(path): ImportResult<BR ALIGN="LEFT"/>+ importLine(line, number): ImportResult</TD></TR></TABLE>>];
+parser [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>ClientCsvParser</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ parse(line, lineNumber): ClientDraft</TD></TR></TABLE>>];
+validator [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#E2F0D9"><B>ClientValidator</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">- MAX_ADDRESS_LENGTH = 200</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ validate(draft): List&lt;String&gt;<BR ALIGN="LEFT"/>+ addAddressLength(address): int</TD></TR></TABLE>>];
+repo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>ClientRepository</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">- data: Map&lt;String,Client&gt;</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ save(client): void<BR ALIGN="LEFT"/>+ findByInn(inn): Client</TD></TR></TABLE>>];
+draft [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#E2F0D9"><B>&lt;&lt;record&gt;&gt;<BR/>ClientDraft</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">inn: String<BR ALIGN="LEFT"/>name: String<BR ALIGN="LEFT"/>email: String<BR ALIGN="LEFT"/>address: String</TD></TR></TABLE>>];
+client [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#E2F0D9"><B>&lt;&lt;record&gt;&gt;<BR/>Client</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">inn: String<BR ALIGN="LEFT"/>name: String<BR ALIGN="LEFT"/>email: String<BR ALIGN="LEFT"/>address: String</TD></TR></TABLE>>];
+result [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>ImportResult</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">- accepted: int<BR ALIGN="LEFT"/>- errors: List&lt;ImportError&gt;</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ addAccepted(): void<BR ALIGN="LEFT"/>+ addError(error): void<BR ALIGN="LEFT"/>+ accepted(): int<BR ALIGN="LEFT"/>+ rejected(): int<BR ALIGN="LEFT"/>+ errors(): List&lt;ImportError&gt;</TD></TR></TABLE>>];
+error [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#334E68"><TR><TD BGCOLOR="#F1F5F9"><B>&lt;&lt;record&gt;&gt;<BR/>ImportError</B></TD></TR><TR><TD ALIGN="LEFT" BORDER="1">lineNumber: int<BR ALIGN="LEFT"/>message: String</TD></TR><TR><TD ALIGN="LEFT" BORDER="1">+ toString(): String</TD></TR></TABLE>>];
+{rank=same; self; importer;}
+{rank=same; parser; validator; repo;}
+{rank=same; draft; client; result;}
+self -> importer [style=dashed,arrowhead=open,label="вызывает"];
+importer -> parser [dir=both,arrowtail=odiamond,arrowhead=none,label="1"];
+importer -> validator [dir=both,arrowtail=odiamond,arrowhead=none,label="1"];
+importer -> repo [dir=both,arrowtail=odiamond,arrowhead=none,label="1"];
+parser -> draft [style=dashed,arrowhead=open,label="создаёт"];
+validator -> draft [style=dashed,arrowhead=open,label="проверяет",constraint=false];
+repo -> client [dir=both,arrowtail=odiamond,arrowhead=none,label="0..*"];
+importer -> result [style=dashed,arrowhead=open,label="возвращает",constraint=false];
+result -> error [dir=both,arrowtail=diamond,arrowhead=none,label="0..*"];
+}
