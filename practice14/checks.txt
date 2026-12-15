@@ -1,0 +1,33 @@
+PASS 1 | 01 record accessors
+PASS 2 | 02 typical bonus
+PASS 3 | 03 KPI below 80
+PASS 4 | 04 KPI exactly 80
+PASS 5 | 05 rating bonus
+PASS 6 | 06 senior bonus
+PASS 7 | 07 composition with variant cap
+PASS 8 | 08 negative salary
+PASS 9 | 09 negative KPI
+PASS 10 | 10 rating=0
+PASS 11 | 11 rating=6
+PASS 12 | 12 negative years
+PASS 13 | 13 zero salary
+PASS 14 | 14 independent calculator instances
+PASS 15 | 15 isolated invalid rating regression
+PASS 16 | 16 parameter table of KPI boundary
+PASS 17 | 17 exceptions for invalid data
+PASS 18 | 18 composition below cap
+PASS 19 | A1 below cap remains unchanged
+PASS 20 | A2 above cap becomes 20000
+PASS 21 | B1 parameterized boundary cases
+PASS 22 | B2 cap does not hide KPI boundary
+PASS 23 | exact cap
+PASS 24 | years=5 no senior bonus
+PASS 25 | rating=1 accepted
+PASS 26 | finite huge salary capped
+PASS 27 | NaN salary
+PASS 28 | infinite salary
+PASS 29 | NaN KPI
+PASS 30 | null performance
+PASS 31 | CSV number format
+PASS 32 | CSV missing field
+RESULT: 32/32 PASS

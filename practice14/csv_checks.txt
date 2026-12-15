@@ -1,0 +1,12 @@
+ACCEPT line 2: 5000.00 RUB
+ACCEPT line 3: 15000.00 RUB
+ACCEPT line 4: 20000.00 RUB
+ACCEPT line 5: 0.00 RUB
+ACCEPT line 6: 19999.00 RUB
+ACCEPT line 7: 20000.00 RUB
+ACCEPT line 8: 20000.00 RUB
+REJECT line 9: R2: KPI must be between 0 and 100
+REJECT line 10: R2: salary must be finite and >= 0
+REJECT line 11: R2: rating must be between 1 and 5
+REJECT line 12: For input string: "abc"
+CSV RESULT: accepted=7, rejected=4
