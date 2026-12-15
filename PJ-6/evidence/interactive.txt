@@ -1,0 +1,8 @@
+Введите amount;urgent;risk;personal
+Для выхода введите exit или пустую строку.
+Маршрут: URGENT_DIRECTOR
+Маршрут: DIRECTOR_REVIEW
+Маршрут: SECURITY_REVIEW
+Маршрут: FINANCE_REVIEW
+Ошибка: amount must be >= 0, got -1
+Ошибка: Expected true or false, got: yes

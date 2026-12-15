@@ -1,0 +1,12 @@
+digraph Classes {
+  graph [rankdir=LR, bgcolor="white", dpi=180];
+  node [shape=record, fontname="Times New Roman", fontsize=14];
+  edge [fontname="Times New Roman", fontsize=12, style=dashed, arrowhead=open];
+  router [label="{ApprovalRouter|+ FINANCE_LIMIT: long = 500_000L \{static, final\}\l|+ route(amount: long, urgent: boolean,\l  risk: RiskLevel, containsPersonalData: boolean): ApprovalRoute\l+ addUrgentDirectorFlag(urgent: boolean, risk: RiskLevel): boolean\l}"];
+  routes [label="{«enum» ApprovalRoute|STANDARD\lFAST_TRACK\lFINANCE_REVIEW\lDIRECTOR_REVIEW\lSECURITY_REVIEW\lURGENT_DIRECTOR\l}"];
+  risks [label="{«enum» RiskLevel|LOW\lMEDIUM\lHIGH\l}"];
+  checks [label="{SelfCheck|+ main(args: String[]): void \{static\}\l}"];
+  router -> routes [label="возвращает"];
+  router -> risks [label="принимает"];
+  checks -> router [label="вызывает"];
+}

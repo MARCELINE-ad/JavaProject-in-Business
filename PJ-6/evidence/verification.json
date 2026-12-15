@@ -1,0 +1,13 @@
+{
+  "jdk": "javac 21.0.12.1",
+  "unit": 19,
+  "csv": 25,
+  "total": 44,
+  "failed": 0,
+  "interactive_routes": 4,
+  "interactive_expected_errors": 2,
+  "exit": "PASS",
+  "empty_line": "PASS",
+  "end_of_input": "PASS",
+  "negative_csv_scenarios": 6
+}

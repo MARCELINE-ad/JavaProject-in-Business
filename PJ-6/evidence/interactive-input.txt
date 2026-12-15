@@ -1,0 +1,7 @@
+10000;true;HIGH;false
+10000;false;HIGH;false
+600000;true;HIGH;true
+500000;true;LOW;false
+-1;true;LOW;false
+10000;yes;LOW;false
+exit

@@ -1,0 +1,45 @@
+PASS unit/1 personal + urgent
+PASS unit/2 HIGH + urgent (variant 9)
+PASS unit/3 personal + HIGH
+PASS unit/4 amount + urgent
+PASS unit/5 FAST_TRACK
+PASS unit/6 boundary 500000
+PASS unit/7 STANDARD
+PASS unit/8 MEDIUM
+PASS unit/9 SECURITY_REVIEW
+PASS unit/10 boundary 499999
+PASS unit/11 boundary 500001
+PASS unit/12 negative amount
+PASS unit/13 null risk
+PASS variant/A1 non-urgent HIGH
+PASS variant/A2 large urgent HIGH
+PASS variant/A3 personal + urgent + HIGH
+PASS variant/B1 urgent HIGH -> true
+PASS variant/B2 non-urgent HIGH -> false
+PASS variant/B3 urgent MEDIUM -> false
+PASS data/1 (line 2)
+PASS data/2 (line 3)
+PASS data/3 (line 4)
+PASS data/4 (line 5)
+PASS data/5 (line 6)
+PASS data/6 (line 7)
+PASS data/7 (line 8)
+PASS data/8 (line 9)
+PASS data/9 (line 10)
+PASS data/10 (line 11)
+PASS data/11 (line 12)
+PASS data/12 (line 13)
+PASS data/13 (line 14)
+PASS data/14 (line 15)
+PASS data/15 (line 16)
+PASS data/16 (line 17)
+PASS data/17 (line 18)
+PASS data/18 (line 20)
+PASS data/19 (line 21)
+PASS data/20 (line 22)
+PASS data/21 (line 23)
+PASS data/22 (line 25)
+PASS data/23 (line 26)
+PASS data/24 (line 27)
+PASS data/25 (line 28)
+TOTAL: 44 PASS, 0 FAIL
